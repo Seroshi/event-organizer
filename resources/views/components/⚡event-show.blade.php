@@ -28,6 +28,24 @@ new class extends Component
       $company = $this->profile->company;
       return ($company) ? $company : $this->profile->name;
 	}
+
+   // Trigger the event delete function of the [event-list] component
+   public function deleteEvent(EventService $service): void
+	{
+      if(!$this->event) return;
+
+      $force = false;
+
+      $deleted = $service->delete($this->event, $force);
+
+      if($deleted) {
+         session()->flash('success', 'Evenement is verwijderd.');
+      } else {
+         session()->flash('error', 'Evenement kon niet verwijderd worden.');
+      }
+      $this->redirectRoute('event.list', navigate:true);
+      return;
+	}
 };
 ?>
 
@@ -51,6 +69,10 @@ new class extends Component
 						<flux:icon.plus variant="solid" class="size-4" />
 						<p>Maak nieuwe aan</p>
 					</a>
+               <div wire:click="deleteEvent()" class="flex gap-1 items-center bg-zinc-800 hover:bg-gray-500 transition delay-2s px-2 py-1 rounded-md cursor-pointer">
+						<flux:icon.x-mark variant="solid" class="size-5" />
+						<p>Verwijder deze</p>
+               </div>
 				</div>
 			</div>
 		</section>

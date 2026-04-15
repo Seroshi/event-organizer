@@ -14,7 +14,8 @@ new class extends Component
 
             // Run seerder to update all old events
             Artisan::call('db:seed', [
-                '--class' => 'UpdateEventsSeeder'
+                '--class' => 'UpdateEventsSeeder',
+                '--force' => true
             ]);
 
             // Making sure the events are visisually updated (target: event.index)

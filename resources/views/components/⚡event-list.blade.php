@@ -6,7 +6,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
 
 use Livewire\Component;
-use Livewire\Attributes\Computed;
+use Livewire\Attributes\{Computed, On};
 use Livewire\WithPagination;
 
 use App\Services\EventService;
@@ -24,7 +24,8 @@ new class extends Component
       $this->page = $request->page;
    }
 
-   public function delete(Event $event, EventService $service): void
+   #[On('trigger-event-delete')]
+   public function delete(Event $event, EventService $service)
    {
       $force = false;
 

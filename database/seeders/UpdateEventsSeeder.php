@@ -15,7 +15,7 @@ class UpdateEventsSeeder extends Seeder
    */
    public function run(): void
    {
-      // Get all past events
+    // Get all past events
     $pastEvents = Event::where('start_time', '<', now())
         ->orderBy('start_time', 'asc')
         ->pluck('id');
@@ -64,6 +64,7 @@ class UpdateEventsSeeder extends Seeder
                session()->flash('error', 'Er iets misgegaan met de bijwerking van events data');
             }
          });
+
       }
 
       // php artisan db:seed --class=UpdateEventsSeeder
